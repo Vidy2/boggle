@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Boggle</title>
+    <style>
+        .board {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .row {
+            justify-content: center;
+            display: grid;
+            grid-template-columns: 120px 120px 120px 120px 120px;
+            background-color: rgb(187, 229, 246);
+            border-left: 2px solid black;
+            border-right: 2px solid black;
+        }
+        .cell {
+            height: 120px;
+            width: 120px;
+            border: 1px solid black;
+            border-radius: 60px;
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body style = "font-family: Arial, sans-serif;">
+    <h1 style="text-align: center; font-size: 40px;">Boggle</h1>
+    <div class = "board">
+        <div style = "border-top: 2px solid black;" class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+        <div style = "border-bottom: 2px solid black;" class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+    </div>
+    <script>
+        for (let i = 0; i < 5; i++) {
+            for (let j = 0; j < 5; j++) {
+                const letters = "AAAAAAAAABBCCDDDDDDEEEEEEEEEEEEEEEEEEEEEFFGGGHHHHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSSSSSTTTTTTTTUUUUVWWXYYZ";
+                const cell = document.getElementsByClassName("row")[i].getElementsByClassName("cell")[j];
+                let letter = letters[Math.floor(Math.random() * letters.length)];
+                if (letter === "Q") {
+                    letter = "Qu";
+                }
+                cell.textContent = letter;
+                cell.style.fontSize = "50px";
+                cell.style.textAlign = "center";
+                cell.style.lineHeight = "120px";
+            }
+        }
+    </script>
+</body>
