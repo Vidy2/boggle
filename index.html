@@ -64,7 +64,9 @@
             <div class="cell"></div>
         </div>
     </div>
+    <h2 id = "wtype" style = "text-align: center;"></h2>
     <script>
+        const wtype = document.getElementById("wtype");
         for (let i = 0; i < 5; i++) {
             for (let j = 0; j < 5; j++) {
                 const letters = "AAAAAAAAABBCCDDDDDDEEEEEEEEEEEEEEEEEEEEEFFGGGHHHHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSSSSSTTTTTTTTUUUUVWWXYYZ";
@@ -77,7 +79,15 @@
                 cell.style.fontSize = "50px";
                 cell.style.textAlign = "center";
                 cell.style.lineHeight = "120px";
+                cell.addEventListener("click", () => {
+                    wtype.textContent = wtype.textContent + letter;
+                });
             }
         }
+        document.addEventListener("keydown", (event) => {
+            if (event.key === 'enter'){
+                wtype.textContent = "";
+            }
+        });
     </script>
 </body>
